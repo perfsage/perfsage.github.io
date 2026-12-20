@@ -4,8 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 
-const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+const published = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const allPosts = published.filter((post) => !post.data.archived);
+const archivedPosts = published.filter((post) => post.data.archived);
 
 const slug = (id: string) => id.replace(/\.mdx?$/, '');
 const fmtDate = (d: Date) =>
@@ -109,6 +111,23 @@ const blogSchema = [
             </div>
           </>
         )}
+
+        {archivedPosts.length > 0 && (
+          <section class="blog-archive" id="archive" aria-labelledby="archive-heading" data-reveal>
+            <h2 id="archive-heading" class="blog-archive__title">Archive</h2>
+            <p class="section-subtitle">
+              Older posts that describe earlier versions. Still online, but the current docs and newer posts win.
+            </p>
+            <ul class="blog-archive__list">
+              {archivedPosts.map((post) => (
+                <li>
+                  <a href={'/blog/' + slug(post.id) + '/'}>{post.data.title}</a>
+                  <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </section>
 
@@ -120,7 +139,7 @@ const blogSchema = [
         </p>
         <div class="cta-row" data-reveal>
           <a class="btn btn-outline" href="/blog/introducing-perfsage-jmeter-mcp/">JMeter MCP — LLM agents</a>
-          <a class="btn btn-outline" href="/reveal/">Reveal — JMeter JTL analysis</a>
+          <a class="btn btn-outline" href="/reveal/">Reveal — load-test analysis</a>
           <a class="btn btn-outline" href="/slo-plugin/">SLO Reporter — CI gates</a>
           <a class="btn btn-outline" href="/signalpilot/">SignalPilot — K8s RCA</a>
         </div>

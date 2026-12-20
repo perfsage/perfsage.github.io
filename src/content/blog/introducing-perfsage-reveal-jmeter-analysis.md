@@ -5,6 +5,8 @@ pubDate: 2026-05-26
 heroImage: "/images/blog/perfsage-reveal-launch/PerfsageReveal-Homepage.png"
 tags: ["JMeter", "performance engineering", "AI", "open source", "product launch"]
 author: "Aashish Bajpai"
+archived: true
+supersededBy: "introducing-perfsage-reveal-2-rust-20gb"
 ---
 
 <div class="callout callout-info">
@@ -225,6 +227,7 @@ Then open **http://localhost:8000** and upload any JMeter `.jtl`, `.csv`, or `.x
 - **GitHub:** [github.com/perfsage/reveal](https://github.com/perfsage/reveal) — source, issues, and roadmap
 - **Product page:** [/reveal/](/reveal/) — JMeter JTL analysis landing with quick start and FAQ
 - **Docker Hub:** [hub.docker.com/r/aashu3201/reveal](https://hub.docker.com/r/aashu3201/reveal) — pull and run
+- **Also on Medium:** [JMeter Gave Me Reports. I Built Reveal to Tell Me What to Do Next](https://medium.com/@aashish.bajpai2/jmeter-gave-me-reports-i-built-reveal-to-tell-me-what-to-do-next-8be3ab58363d)
 - **Book a call:** [topmate.io/abajpai](https://topmate.io/abajpai/659595) — if you want help setting up perf analysis pipelines for your team
 
 ---

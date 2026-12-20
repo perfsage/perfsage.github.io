@@ -4,32 +4,41 @@ import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const GITHUB_URL = 'https://github.com/perfsage/reveal';
-const OG_IMAGE = '/images/blog/perfsage-reveal-launch/PerfsageReveal-Homepage.png';
+const OG_IMAGE = '/images/blog/introducing-perfsage-reveal-2/02-verdict.png';
+const LAUNCH_POST = '/blog/introducing-perfsage-reveal-2-rust-20gb/';
 
 const faqs = [
   {
     q: 'What is PerfSage Reveal?',
-    a: 'An open-source JMeter JTL analysis tool. Upload any JTL file and get 29 expert charts, SLO verdicts, smart recommendations, and shareable HTML/PDF reports — one Docker command, no toolchain.',
+    a: 'An open-source load-test analysis tool. Upload a results file from JMeter, k6, Locust or Gatling and get a verdict, 29 expert charts, SLO checks, tail-latency callouts, run comparison, and shareable HTML/PDF reports. One Docker command or one binary, no toolchain.',
+  },
+  {
+    q: 'How big a file can it handle?',
+    a: 'Reveal 2.0 streams the file once, in parallel, so size is limited by disk and time, not memory. A synthetic 20 GB JMeter file with 153 million samples was analysed in 22.5 s at 867 MB peak memory on an Apple M1, and all 29 charts were built in under 100 ms. Reproduce it with scripts/bench.sh 20GB; real files with long URLs or XML output will differ.',
   },
   {
     q: 'How is Reveal different from JMeter HTML reports?',
-    a: 'JMeter HTML reports show what happened. Reveal explains what it means — tail latency ratios, error timelines, Apdex, and which chart to open first for your symptom.',
+    a: 'JMeter HTML reports show what happened. Reveal explains what it means: tail latency ratios, error timelines, Apdex, and which chart to open first for your symptom. It also reads k6, Locust and Gatling, so every tool is judged by the same percentiles and SLOs.',
   },
   {
     q: 'What file formats does it accept?',
-    a: 'Standard JMeter JTL/CSV result files from any test plan. Upload via the web UI or run the Docker container locally.',
+    a: 'JMeter CSV and XML JTL, k6 JSON and CSV output, Locust per-request logs (with a ready-made listener) or its --csv stats history, Gatling simulation.log, and any CSV through a column mapping in the upload form. .gz and .zst files are decoded while streaming.',
   },
   {
     q: 'Can I define SLO thresholds?',
-    a: 'Yes. Reveal evaluates p95/p99 latency, error rate, and throughput against your targets and surfaces pass/fail verdicts with Apdex gauges.',
+    a: 'Yes. Reveal evaluates p90/p99 latency, error rate and Apdex against your targets and shows a pass/fail verdict. Edit the objectives on any report, or pass them on the command line.',
+  },
+  {
+    q: 'Can I use it as a CI gate?',
+    a: 'Yes. reveal analyze results.jtl --p99-ms 2500 --error-rate-pct 1 --fail-on-breach --junit slo.xml exits with status 2 when an objective is breached and writes one JUnit case per label, so your pipeline shows which transaction failed.',
   },
   {
     q: 'How do I run it?',
-    a: 'docker pull aashu3201/reveal:latest, run the container on port 8000, upload your JTL. Full commands on this page and the launch Field Notes post.',
+    a: 'docker pull aashu3201/reveal:latest and run the container on port 8000, or download the single binary for Linux or macOS from GitHub Releases and run reveal serve. Full commands are on this page.',
   },
   {
     q: 'Is it free?',
-    a: 'Yes — open source on GitHub. For CI gates in pipelines, pair with PerfSage SLO Reporter. For prod RCA after deploy, see SignalPilot.',
+    a: 'Yes. Open source under the MIT licence on GitHub. For gating a JMeter run from inside the test plan, see PerfSage SLO Reporter. For prod RCA after deploy, see SignalPilot.',
   },
 ];
 
@@ -40,8 +49,9 @@ const pageSchema = [
     name: 'PerfSage Reveal',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Linux, macOS, Windows',
-    description: 'Open-source JMeter JTL analysis — expert charts, SLO verdicts, and actionable recommendations in one Docker command.',
+    description: 'Open-source load-test analysis for JMeter, k6, Locust and Gatling: 20 GB files, 29 expert charts, SLO verdicts and a CI gate.',
     url: 'https://perfsage.com/reveal/',
+    softwareVersion: '2.0.0',
     downloadUrl: GITHUB_URL,
     author: {
       '@type': 'Person',
@@ -76,8 +86,8 @@ const pageSchema = [
 ---
 
 <BaseLayout
-  title="JMeter JTL Analysis Tool — PerfSage Reveal"
-  description="Upload JMeter JTL files — get 29 expert charts, SLO verdicts, tail latency analysis, and shareable HTML reports. One Docker command. Open source."
+  title="Load Test Analysis for JMeter, k6, Locust & Gatling — PerfSage Reveal"
+  description="Analyse load-test results up to 20 GB: 29 expert charts, SLO verdicts, p99 tail analysis, run comparison and a CI gate. JMeter, k6, Locust, Gatling. Open source."
   ogImage={OG_IMAGE}
   schema={pageSchema}
 >
@@ -88,19 +98,20 @@ const pageSchema = [
       <div class="container hero-inner">
         <div class="badge" data-reveal>
           <span class="pulse-dot" aria-hidden="true"></span>
-          Open Source · Docker
+          Open Source · Rust · v2.0
         </div>
         <h1 data-reveal>
-          JMeter JTL Analysis — <span class="gradient-text">Upload Results, Get Answers</span>
+          Load Test Analysis — <span class="gradient-text">JMeter, k6, Locust &amp; Gatling in One Report</span>
         </h1>
         <p class="hero-subtitle" data-reveal>
-          JMeter reports data. Reveal explains what to do next — expert charts, SLO verdicts, tail latency callouts,
-          and plain-English recommendations. One Docker command.
+          Your load tool reports data. Reveal explains what to do next — a verdict first, then expert charts, tail
+          latency callouts and plain-English recommendations. Streams 20 GB files. One Docker command.
         </p>
         <div class="cta-row" data-reveal>
           <a class="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             View on GitHub &#10142;
           </a>
+          <a class="btn btn-outline" href={LAUNCH_POST}>What's new in 2.0</a>
           <a class="btn btn-outline" href="/blog/perfsage-reveal-analysis-playbook-which-chart-when/">
             Chart Playbook
           </a>
@@ -158,6 +169,50 @@ const pageSchema = [
 
     <section class="section">
       <div class="container">
+        <h2 class="section-title" data-reveal>Built for big files</h2>
+        <div class="card data-table-wrap" data-reveal>
+          <table class="data-table">
+            <tbody>
+              <tr><td>Largest file</td><td>20 GB and beyond, streamed and never held in memory</td></tr>
+              <tr><td>20 GB JMeter file (153M samples)</td><td>22.5 s, 867 MB peak memory</td></tr>
+              <tr><td>All 29 charts</td><td>94.5 ms in total, under 400 KB per chart in the browser</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-subtitle" style="margin-top: 16px;" data-reveal>
+          Synthetic file generated with <code>reveal gen</code>, measured on an Apple M1 (8 cores). Run
+          <code>scripts/bench.sh 20GB</code> on your own hardware. Percentiles are exact per label and within 0.5 % for
+          time buckets.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-reveal>One report, every tool</h2>
+        <div class="card data-table-wrap" data-reveal>
+          <table class="data-table">
+            <thead>
+              <tr><th>Tool</th><th>Input</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>JMeter</td><td>CSV and XML JTL, any column order</td></tr>
+              <tr><td>k6</td><td><code>--out json</code> and <code>--out csv</code></td></tr>
+              <tr><td>Locust</td><td>per-request log via listener, or <code>--csv</code> stats history</td></tr>
+              <tr><td>Gatling</td><td><code>simulation.log</code></td></tr>
+              <tr><td>Anything else</td><td>any CSV, mapped in the upload form (<code>.gz</code> and <code>.zst</code> decoded while streaming)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-subtitle" style="margin-top: 16px;" data-reveal>
+          Apache JMeter is a trademark of the Apache Software Foundation. k6, Locust and Gatling are trademarks of
+          their respective owners.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <h2 class="section-title" data-reveal>What you get</h2>
         <div class="feature-grid">
           <article class="feature-card" data-reveal>
@@ -165,32 +220,39 @@ const pageSchema = [
               <div class="feature-icon" aria-hidden="true">&#128202;</div>
               <h3>29 expert charts</h3>
             </div>
-            <p>Scatter, boxplots, CDF, correlation matrix, error sunburst — built for perf engineers.</p>
+            <p>Percentile bands, scatter, CDF, heatmaps, correlation matrix, error sunburst — each loads lazily and explains when a source can't support it.</p>
           </article>
           <article class="feature-card" data-reveal>
             <div class="feature-card__top">
               <div class="feature-icon" aria-hidden="true">&#127919;</div>
               <h3>SLO verdicts</h3>
             </div>
-            <p>Apdex gauges, error budget, p99 compliance — pass/fail before you write the incident doc.</p>
+            <p>p90/p99, error rate and Apdex against your targets — pass/fail before you write the incident doc. Fail CI with <code>--fail-on-breach</code>.</p>
           </article>
           <article class="feature-card" data-reveal>
             <div class="feature-card__top">
               <div class="feature-icon" aria-hidden="true">&#128196;</div>
               <h3>Shareable reports</h3>
             </div>
-            <p>Export HTML and PDF for stand-ups, stakeholders, and archives.</p>
+            <p>Self-contained HTML (works offline) and vector PDF for stand-ups, stakeholders, and archives.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <div class="feature-icon" aria-hidden="true">&#128269;</div>
+              <h3>Zoom and compare</h3>
+            </div>
+            <p>Brush a time range, filter labels, share the URL. Compare a baseline run with a candidate, per label.</p>
           </article>
         </div>
         <figure class="reveal-screenshot" data-reveal>
           <img
-            src="/images/blog/perfsage-reveal-launch/02-report-kpi-summary.png"
-            alt="PerfSage Reveal KPI summary with SLO verdict and expert recommendations"
+            src="/images/blog/introducing-perfsage-reveal-2/02-verdict.png"
+            alt="PerfSage Reveal 2.0 report: FAIL verdict, KPI cards and time-range brush"
             loading="lazy"
-            width="1200"
-            height="675"
+            width="1280"
+            height="800"
           />
-          <figcaption>KPI summary and recommendations — first screen after JTL upload.</figcaption>
+          <figcaption>Verdict, KPIs and time brush — the first screen after upload (synthetic 400,000-sample run).</figcaption>
         </figure>
       </div>
     </section>
@@ -208,7 +270,15 @@ const pageSchema = [
   <span class="tok-op">-</span><span class="tok-name">e</span> <span class="tok-str">PERFSAGE_SECRET="your-32-char-secret-here"</span> \
   <span class="tok-str">aashu3201/reveal:latest</span>
 
-<span class="tok-comment"># Open http://localhost:8000 — upload your .jtl</span></code></pre>
+<span class="tok-comment"># Open http://localhost:8000 — drop a JMeter, k6, Locust or Gatling results file</span></code></pre>
+        </div>
+        <h3 class="section-title" style="font-size:1.15rem;margin-top:32px;" data-reveal>Or gate your pipeline</h3>
+        <div class="code-block" data-reveal aria-label="Reveal CI gate example">
+          <pre><code><span class="tok-name">reveal</span> <span class="tok-fn">analyze</span> <span class="tok-str">results.jtl</span> \
+  <span class="tok-op">--</span><span class="tok-name">p90-ms</span> <span class="tok-str">800</span> <span class="tok-op">--</span><span class="tok-name">p99-ms</span> <span class="tok-str">2500</span> <span class="tok-op">--</span><span class="tok-name">error-rate-pct</span> <span class="tok-str">1</span> \
+  <span class="tok-op">--</span><span class="tok-name">fail-on-breach</span> <span class="tok-op">--</span><span class="tok-name">junit</span> <span class="tok-str">slo.xml</span>
+
+<span class="tok-comment"># exit 2 = objective breached, 1 = error. Binaries: github.com/perfsage/reveal/releases</span></code></pre>
         </div>
       </div>
     </section>
@@ -237,7 +307,7 @@ const pageSchema = [
               GitHub &#10142;
             </a>
             <a class="btn btn-outline" href="/signalpilot/">SignalPilot</a>
-            <a class="btn btn-outline" href="/blog/introducing-perfsage-reveal-jmeter-analysis/">Launch story</a>
+            <a class="btn btn-outline" href={LAUNCH_POST}>Reveal 2.0 launch</a>
           </div>
         </div>
       </div>
