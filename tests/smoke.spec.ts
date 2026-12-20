@@ -27,10 +27,36 @@ test.describe('Smoke', () => {
     );
   });
 
-  test('reveal landing — loads with JMeter title and H1', async ({ page }) => {
+  test('reveal landing — loads with load-test title, H1 and 2.0 formats', async ({ page }) => {
     await page.goto('/reveal/', { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveTitle(/Reveal|JMeter/i);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/JMeter JTL/i);
+    await expect(page).toHaveTitle(/Reveal/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Load Test Analysis/i);
+    await expect(page.getByRole('heading', { name: /One report, every tool/i })).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Gatling' })).toBeVisible();
+  });
+
+  test('blog index — archived posts are listed under Archive, not in the card grid', async ({ page }) => {
+    await page.goto('/blog/', { waitUntil: 'domcontentloaded' });
+    const archive = page.locator('#archive');
+    await expect(archive.getByRole('link', { name: /So I Built PerfSage Reveal/i })).toBeVisible();
+    await expect(page.locator('.blog-card', { hasText: /So I Built PerfSage Reveal/i })).toHaveCount(0);
+    await expect(page.locator('.blog-card', { hasText: /20 GB Load Test/i })).toHaveCount(1);
+  });
+
+  test('archived blog post — shows banner linking to the Reveal 2.0 post', async ({ page }) => {
+    await page.goto('/blog/introducing-perfsage-reveal-jmeter-analysis/', { waitUntil: 'domcontentloaded' });
+    const banner = page.locator('.archive-banner');
+    await expect(banner).toContainText(/Archived post/i);
+    await expect(banner.getByRole('link', { name: /20 GB Load Test/i })).toHaveAttribute(
+      'href',
+      '/blog/introducing-perfsage-reveal-2-rust-20gb/',
+    );
+  });
+
+  test('blog post — Reveal 2.0 Field Notes #10 loads', async ({ page }) => {
+    await page.goto('/blog/introducing-perfsage-reveal-2-rust-20gb/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Reveal 2\.0/i);
+    await expect(page.locator('.archive-banner')).toHaveCount(0);
   });
 
   test('blog post — has article schema and non-logo og:image', async ({ page }) => {
@@ -149,7 +175,7 @@ test.describe('Smoke', () => {
       'href',
       '/blog/introducing-perfsage-jmeter-mcp/',
     );
-    await expect(page.getByRole('link', { name: /Reveal — JMeter JTL/i })).toHaveAttribute('href', '/reveal/');
+    await expect(page.getByRole('link', { name: /Reveal — load-test analysis/i })).toHaveAttribute('href', '/reveal/');
     await expect(page.getByRole('link', { name: /SignalPilot — K8s RCA/i })).toHaveAttribute(
       'href',
       '/signalpilot/',

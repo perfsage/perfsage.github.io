@@ -1709,3 +1709,58 @@ html[data-theme='dark'] .muted,
 html[data-theme='dark'] [class*='muted'] {
   color: rgba(180, 180, 200, 0.9);
 }
+
+/* Blog archive */
+.archive-banner {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: rgba(249, 115, 22, 0.08);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.archive-banner a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.blog-archive {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--stroke);
+}
+
+.blog-archive__title {
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+
+.blog-archive__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.blog-archive__list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.blog-archive__list a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-archive__list time {
+  font-size: 0.8rem;
+  color: var(--muted-2);
+}

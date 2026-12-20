@@ -15,7 +15,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection('blog', ({ data }) => !data.draft && !data.archived);
+const successor = post.data.supersededBy
+  ? (await getCollection('blog', ({ data }) => !data.draft)).find(
+      (p) => p.id.replace(/\.mdx?$/, '') === post.data.supersededBy,
+    )
+  : undefined;
 
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -128,6 +133,17 @@ const blogSchema = [
         </div>
       </div>
     </header>
+
+    {post.data.archived && (
+      <div class="container">
+        <aside class="archive-banner" role="note">
+          <strong>Archived post.</strong> This was written for an earlier version of the tool and may be out of date.
+          {successor && (
+            <> Read the current version: <a href={`/blog/${postSlug(successor.id)}/`}>{successor.data.title}</a>.</>
+          )}
+        </aside>
+      </div>
+    )}
 
     <!-- Post body -->
     <section class="section" style="padding-top: 0;">

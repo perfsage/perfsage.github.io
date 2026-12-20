@@ -41,7 +41,7 @@ test.describe('Navigation', () => {
     await page.goto('/');
     await page.getByRole('link', { name: /Try Reveal/i }).click();
     await expect(page).toHaveURL(/\/reveal\//);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/JMeter JTL/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Load Test Analysis/i);
   });
 
   test('external links use noopener noreferrer', async ({ page }) => {
