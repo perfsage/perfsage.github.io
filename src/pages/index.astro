@@ -320,7 +320,7 @@ const homeSchema = [
 
           <div class="code-block" data-reveal aria-label="Released install commands">
             <pre><code>docker pull aashu3201/reveal:latest
-docker run -d --name perfsage-reveal -p 8000:8000 aashu3201/reveal:latest
+docker run -d --name perfsage-reveal -p 8000:8000 -e PERFSAGE_SECRET="change-me-to-a-32-char-random-string" aashu3201/reveal:latest
 
 uvx perfsage-jmeter-mcp</code></pre>
           </div>

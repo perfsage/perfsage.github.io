@@ -102,8 +102,9 @@ const pageSchema = [
               <h3>SLO checks</h3>
             </div>
             <p>
-              Listener parameters set the percentile, latency budget, success-rate target and throughput
-              target. Each label is evaluated at the end of the run.
+              Listener parameters set the latency budget, success-rate target and throughput
+              target. 0.1.0 logs <code>percentileThreshold</code> and evaluates latency at p99.
+              Each label is evaluated at the end of the run.
             </p>
           </article>
           <article class="feature-card" data-reveal>

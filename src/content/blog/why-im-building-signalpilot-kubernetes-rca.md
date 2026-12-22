@@ -166,7 +166,7 @@ signalpilot analyze my-namespace --deployment my-app --output report.html
 - **Repo:** [github.com/perfsage/signalpilot](https://github.com/perfsage/signalpilot) · **Release:** [v1.0.0](https://github.com/perfsage/signalpilot/releases/tag/v1.0.0)
 - **`signalpilot analyze`** — HTML report with ranked findings and kubectl recommendations
 - **`signalpilot gate`** — pipeline gate with JUnit XML export
-- **Read-only RBAC** — `deploy/signalpilot-rbac.yaml` included; no agents in app pods
+- **Read-only RBAC** — download `deploy/signalpilot-rbac.yaml` from the release tag; the wheel does not include it. No agents in app pods
 
 Try Reveal and SLO Reporter if you haven't — SignalPilot is the third rung on the same ladder.
 

@@ -135,6 +135,7 @@ test.describe('Discovery', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const snippet = await page.locator('.code-block[aria-label="Released install commands"]').innerText();
     expect(snippet).toContain('docker run');
+    expect(snippet).toContain('PERFSAGE_SECRET');
     expect(snippet).not.toMatch(/docker pull aashu3201\/reveal:latest\s+reveal analyze/);
   });
 
