@@ -11,6 +11,7 @@ const isServices =
   pathname === '/slo-plugin' ||
   pathname === '/reveal' ||
   pathname === '/signalpilot' ||
+  pathname === '/jmeter-mcp' ||
   pathname === '/chaos-engineering' ||
   pathname === '/mentorship';
 
@@ -50,6 +51,12 @@ const linkClass = (isActive: boolean) =>
         Services <span class="nav-dropdown__caret" aria-hidden="true">&#9660;</span>
       </button>
       <ul class="nav-dropdown__menu" role="menu">
+        <li role="none">
+          <a class="nav-dropdown__item" href="/jmeter-mcp/" role="menuitem">
+            <span class="nav-dropdown__icon" aria-hidden="true">&#128268;</span>
+            JMeter MCP
+          </a>
+        </li>
         <li role="none">
           <a class="nav-dropdown__item" href="/reveal/" role="menuitem">
             <span class="nav-dropdown__icon" aria-hidden="true">&#10024;</span>

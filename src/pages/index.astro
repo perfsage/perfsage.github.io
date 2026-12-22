@@ -18,7 +18,7 @@ const homeSchema = [
     '@type': 'WebSite',
     name: 'PerfSage',
     url: 'https://perfsage.com',
-    description: 'AI-powered performance engineering — JMeter plugins, Kubernetes RCA, SRE patterns, and reliability tools.',
+    description: 'Open-source performance engineering: Reveal, SignalPilot, JMeter MCP and SLO Reporter.',
   },
   {
     '@context': 'https://schema.org',
@@ -79,10 +79,30 @@ const homeSchema = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    name: 'PerfSage JMeter MCP',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    softwareVersion: '0.4.0',
+    description: 'MCP server with 13 tools so LLM agents can heal JMeter, correlate scripts and return a p95/p99 verdict. Install: uvx perfsage-jmeter-mcp.',
+    url: 'https://perfsage.com/jmeter-mcp/',
+    downloadUrl: 'https://pypi.org/project/perfsage-jmeter-mcp/',
+    author: {
+      '@type': 'Person',
+      name: 'Aashish Bajpai',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
     name: 'PerfSage SLO Reporter',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Linux, macOS, Windows',
-    description: 'AI-powered JMeter SLO reporter plugin that turns raw JTL results into actionable performance reports with anomaly detection.',
+    description: 'JMeter Backend Listener that checks latency, success rate and throughput against SLO parameters and writes JSON and HTML reports.',
     url: 'https://perfsage.com/slo-plugin/',
     downloadUrl: 'https://github.com/perfsage/perfsage-slo-reporter',
     author: {
@@ -100,7 +120,7 @@ const homeSchema = [
 
 <BaseLayout
   title="PerfSage — Make Systems Blazing Fast"
-  description="Open-source load-test analysis (Reveal), Kubernetes RCA (SignalPilot), SLO Reporter plugin, and SRE-grade reliability tools."
+  description="Open-source load-test analysis (Reveal), Kubernetes RCA (SignalPilot), JMeter MCP for agents, and SLO Reporter."
   schema={homeSchema}
 >
   <SiteNav />
@@ -108,16 +128,16 @@ const homeSchema = [
   <div class="announcement-bar" role="region" aria-label="Product announcement">
     <div class="container announcement-bar__inner">
       <span class="announcement-bar__text">
-        <strong>SignalPilot is live</strong> — Kubernetes post-deploy RCA in under 5 minutes.
+        <strong>JMeter MCP 0.4.0</strong> — 13 tools for agent-driven JMeter runs.
       </span>
-      <a class="announcement-bar__link" href="/signalpilot/">Learn more</a>
+      <a class="announcement-bar__link" href="/jmeter-mcp/">Learn more</a>
       <a
         class="announcement-bar__link announcement-bar__link--cta"
-        href="https://github.com/perfsage/signalpilot/releases/tag/v1.0.0"
+        href="https://pypi.org/project/perfsage-jmeter-mcp/"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Install v1.0.0
+        uvx perfsage-jmeter-mcp
       </a>
     </div>
   </div>
@@ -135,14 +155,13 @@ const homeSchema = [
       </h1>
 
       <p class="hero-subtitle" data-reveal>
-        AI tools for test insights, open-source JMeter plugins, and SRE-grade reliability thinking—so performance,
-        availability, and observability work together in the real world.
+        Open-source tools for load-test analysis, agent-driven JMeter, SLO checks and Kubernetes RCA.
       </p>
 
       <div class="cta-row" data-reveal>
         <a class="btn btn-primary" href="/reveal/">Try Reveal &#10142;</a>
+        <a class="btn btn-outline" href="/jmeter-mcp/">JMeter MCP</a>
         <a class="btn btn-outline" href="/signalpilot/">SignalPilot</a>
-        <a class="btn btn-outline" href="/about/">Meet Aashish</a>
       </div>
 
       <div class="stats" data-reveal>
@@ -183,7 +202,7 @@ const homeSchema = [
         <span class="ticker-item">SignalPilot &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Kubernetes &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Chaos Engineering &nbsp;&middot;&nbsp;</span>
-        <span class="ticker-item">AI Analysis &nbsp;&middot;&nbsp;</span>
+        <span class="ticker-item">Load Testing &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Capacity Planning &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">SLO/SLI &nbsp;&middot;&nbsp;</span>
         <!-- Duplicate for seamless loop -->
@@ -193,7 +212,7 @@ const homeSchema = [
         <span class="ticker-item">SignalPilot &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Kubernetes &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Chaos Engineering &nbsp;&middot;&nbsp;</span>
-        <span class="ticker-item">AI Analysis &nbsp;&middot;&nbsp;</span>
+        <span class="ticker-item">Load Testing &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Capacity Planning &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">SLO/SLI &nbsp;&middot;&nbsp;</span>
       </div>
@@ -216,15 +235,18 @@ const homeSchema = [
               <div class="feature-icon" aria-hidden="true">&#128268;</div>
               <h3>Open Source JMeter Plugins</h3>
             </div>
-            <p>Production-tested extensions to supercharge load testing workflows. Start with <a href="/reveal/" class="inline-link">PerfSage Reveal</a>.</p>
+            <p>Start with <a href="/reveal/" class="inline-link">PerfSage Reveal</a> or the <a href="/slo-plugin/" class="inline-link">SLO Reporter</a> listener.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <div class="feature-card__top">
-              <div class="feature-icon" aria-hidden="true">&#129302;</div>
-              <h3>AI-Powered Test Insights</h3>
+              <div class="feature-icon" aria-hidden="true">&#128268;</div>
+              <h3>JMeter MCP</h3>
             </div>
-            <p>Automatic interpretation of results with actionable anomaly signals.</p>
+            <p>
+              Let Cursor or Claude heal JMeter, correlate a HAR and return a p95/p99 verdict.
+              <a href="/jmeter-mcp/" class="inline-link">Product page</a>.
+            </p>
           </article>
 
           <article class="feature-card" data-reveal>
@@ -277,37 +299,30 @@ const homeSchema = [
     <!-- Tools (Code Demo) -->
     <section class="section" id="tools">
       <div class="container">
-        <h2 class="section-title" data-reveal>Taste the API</h2>
+        <h2 class="section-title" data-reveal>Start with a released command</h2>
         <p class="section-subtitle" data-reveal>
-          Script SLO-aware analysis with PerfSage-style Python — from raw JTL to actionable report in seconds.
+          Analyse a JTL with Reveal, or point an MCP client at JMeter MCP. Full paths are on
+          <a href="/docs/" class="inline-link">/docs</a>.
         </p>
 
         <div class="tools-wrap">
           <div class="card" data-reveal>
-            <h3 class="card-heading">From raw data to decisions</h3>
+            <h3 class="card-heading">From results file to verdict</h3>
             <p class="section-subtitle" style="margin-top: 10px;">
-              Start with test results, detect anomalies, and export a structured report you can plug into your
-              performance engineering pipeline.
+              Reveal 2.0.0 reads JMeter, k6, Locust and Gatling output. JMeter MCP 0.4.0 is
+              <code>uvx perfsage-jmeter-mcp</code>.
             </p>
             <div class="cta-row" style="margin-top: 18px;">
-              <a class="btn btn-primary" href="https://github.com/perfsage" target="_blank" rel="noopener noreferrer">
-                View on GitHub &#10142;
-              </a>
+              <a class="btn btn-primary" href="/docs/">Getting started &#10142;</a>
+              <a class="btn btn-outline" href="/tools/">All tools</a>
             </div>
           </div>
 
-          <div class="code-block" data-reveal aria-label="Python code demo">
-            <pre><code><span class="tok-kw">from</span> <span class="tok-module">perfsage</span> <span class="tok-kw">import</span> <span class="tok-name">SLOReporter</span>
+          <div class="code-block" data-reveal aria-label="Released install commands">
+            <pre><code>docker pull aashu3201/reveal:latest
+docker run -d --name perfsage-reveal -p 8000:8000 -e PERFSAGE_SECRET="change-me-to-a-32-char-random-string" aashu3201/reveal:latest
 
-<span class="tok-name">reporter</span> <span class="tok-op">=</span> <span class="tok-fn">SLOReporter</span><span class="tok-op">(</span>
-  <span class="tok-name">slo_config</span><span class="tok-op">=</span><span class="tok-str">"slo.properties"</span><span class="tok-op">,</span>
-  <span class="tok-name">anomaly_mode</span><span class="tok-op">=</span><span class="tok-str">"fast-local"</span>
-<span class="tok-op">)</span>
-
-<span class="tok-name">report</span> <span class="tok-op">=</span> <span class="tok-name">reporter</span><span class="tok-op">.</span><span class="tok-fn">analyze</span><span class="tok-op">(</span><span class="tok-str">"results.jtl"</span><span class="tok-op">)</span>
-<span class="tok-name">reporter</span><span class="tok-op">.</span><span class="tok-fn">export_html</span><span class="tok-op">(</span><span class="tok-str">"report/"</span><span class="tok-op">)</span>
-
-<span class="tok-kw">print</span><span class="tok-op">(</span><span class="tok-str">f"SLO compliance: </span><span class="tok-op">{</span><span class="tok-name">report</span><span class="tok-op">.</span><span class="tok-name">slo_pct</span><span class="tok-op">}</span><span class="tok-str">%"</span><span class="tok-op">)</span></code></pre>
+uvx perfsage-jmeter-mcp</code></pre>
           </div>
         </div>
       </div>

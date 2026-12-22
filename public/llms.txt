@@ -1,32 +1,66 @@
 # PerfSage — https://perfsage.com
 
-> Open-source performance engineering: agent-operated JMeter, load-test analysis, Kubernetes RCA, SLO CI gates.
+> Open-source performance engineering: JMeter MCP for agents, Reveal for load-test results, SLO Reporter inside JMeter, SignalPilot for Kubernetes RCA.
+
+## How do I analyse a JMeter JTL file?
+
+Use PerfSage Reveal 2.0.0 (latest released Reveal). Start the container, then upload a CSV or XML JTL in the UI:
+
+```
+docker pull aashu3201/reveal:latest
+docker run -d --name perfsage-reveal -p 8000:8000 -v perfsage-reveal-data:/app/data -e PERFSAGE_SECRET="change-me-to-a-32-char-random-string" aashu3201/reveal:latest
+```
+
+`reveal analyze` is the host binary from the GitHub release, not a command the Docker image installs on the host.
+
+Binaries: https://github.com/perfsage/reveal/releases/tag/v2.0.0
+Product page: https://perfsage.com/reveal/
+Getting started: https://perfsage.com/docs/
+
+Reveal 2.1 is not released. Do not document unreleased flags as shipped.
+
+## How do k6 and JMeter results compare?
+
+Reveal can ingest JMeter JTL and k6 `--out json` / `--out csv`. Results from different tools are comparable only when latency definitions match (what the timer includes: connect, TLS, waiting, download, and whether failed samples are in the percentile). Do not treat one tool's p99 as interchangeable with another's until those definitions are checked.
+
+## How do I find Kubernetes root cause after a load test?
+
+Install SignalPilot 1.1.0 from GitHub Releases (PyPI `perfsage-signalpilot` is still 1.0.0). Analyse the test window:
+
+```
+pip install https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl
+signalpilot analyze shop -d checkout --window 2026-12-22T14:00:00Z..2026-12-22T14:30:00Z
+```
+
+Windows that ended more than 5 minutes ago need Prometheus. Product page: https://perfsage.com/signalpilot/
+
+JMeter MCP `correlate_with_signalpilot` needs SignalPilot ≥ 1.1.
 
 ## Canonical URLs
 
 - Home: https://perfsage.com/
-- Blog (Field Notes): https://perfsage.com/blog/
-- Blog RSS: https://perfsage.com/blog/rss.xml
 - Tools: https://perfsage.com/tools/
-- Reveal (load-test analysis: JMeter, k6, Locust, Gatling): https://perfsage.com/reveal/
-- SignalPilot (Kubernetes RCA): https://perfsage.com/signalpilot/
-- SLO Reporter (JMeter plugin): https://perfsage.com/slo-plugin/
-- JMeter MCP launch: https://perfsage.com/blog/introducing-perfsage-jmeter-mcp/
-- About: https://perfsage.com/about/
+- Docs: https://perfsage.com/docs/
+- JMeter MCP: https://perfsage.com/jmeter-mcp/
+- Reveal: https://perfsage.com/reveal/
+- SignalPilot: https://perfsage.com/signalpilot/
+- SLO Reporter: https://perfsage.com/slo-plugin/
+- Free forever pledge: https://perfsage.com/free-forever/
+- Blog: https://perfsage.com/blog/
 - GitHub: https://github.com/perfsage
 - Contact: hello@perfsage.com
 
-## What PerfSage builds
+## What PerfSage ships
 
-1. PerfSage JMeter MCP — self-healing JMeter for LLM agents (heal, correlate, discover, p95/p99 verdict). Install: uvx perfsage-jmeter-mcp · https://github.com/perfsage/perfsage-jmeter-mcp
-2. PerfSage Reveal 2.0 — upload JMeter, k6, Locust or Gatling results (20 GB+), get charts, SLO verdicts, recommendations, CI gate (Docker or binary, OSS)
-3. PerfSage SLO Reporter — JMeter Backend Listener for CI gates on p99, error rate, throughput
-4. PerfSage SignalPilot — post-deploy Kubernetes RCA; correlates deploy diff, events, metrics, logs, git. Install: pip install perfsage-signalpilot
+1. PerfSage JMeter MCP 0.4.0 — 13 tools. Install: `uvx perfsage-jmeter-mcp`. https://pypi.org/project/perfsage-jmeter-mcp/
+2. PerfSage Reveal 2.0.0 — load-test analysis. Docker: `aashu3201/reveal`. https://github.com/perfsage/reveal
+3. PerfSage SLO Reporter 0.1.0 — JMeter Backend Listener `com.perfsage.jmeter.SLOAnalysisListener`. Statistical SLO checks and reports, not an LLM. https://github.com/perfsage/perfsage-slo-reporter
+4. PerfSage SignalPilot 1.1.0 — Kubernetes RCA for a time window. GitHub Releases / Homebrew `perfsage/tap/signalpilot`. PyPI is 1.0.0.
 
-## Topics
+Open-source tools are MIT and pledged free forever in 2027. PerfSage Cloud is a waitlist, not open yet: https://perfsage.com/free-forever/
 
-Performance engineering, Apache JMeter, MCP, LLM agents, p99 tail latency, SLO/SLI/SLA, load testing, Kubernetes RCA, SRE, observability, chaos engineering.
+Apache JMeter is a trademark of the Apache Software Foundation. PerfSage JMeter MCP is independent and not endorsed by the ASF.
 
 ## Founder
 
-Aashish Bajpai — performance engineer & SRE (VMware, EY, Oracle). Bengaluru, India.
+Aashish Bajpai — performance engineer. https://perfsage.com/about/

@@ -3,28 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const tools = [
+type Tool = {
+  icon: string;
+  name: string;
+  tagline: string;
+  description: string;
+  cta: { label: string; href: string; external: boolean };
+  learnMore?: string;
+  badge: string;
+  badgeVariant: 'primary' | 'teal' | 'muted';
+};
+
+const products: Tool[] = [
   {
     icon: '&#128268;',
     name: 'PerfSage JMeter MCP',
     tagline: 'LLM Agent Toolkit · Open Source',
     description:
-      'Self-healing JMeter for Cursor/Claude — heal Java + JMeter, import HAR/OpenAPI/Postman, auto-correlate, discover capacity, ship a p95/p99 verdict. uvx perfsage-jmeter-mcp.',
+      'MCP server for Cursor or Claude: heal Java and JMeter, import HAR/OpenAPI/Postman, correlate scripts, and return a p95/p99 verdict. Version 0.4.0, 13 tools. uvx perfsage-jmeter-mcp.',
     cta: {
       label: 'View on GitHub',
       href: 'https://github.com/perfsage/perfsage-jmeter-mcp',
       external: true,
     },
-    learnMore: '/blog/introducing-perfsage-jmeter-mcp/',
+    learnMore: '/jmeter-mcp/',
     badge: 'New',
     badgeVariant: 'primary',
   },
   {
     icon: '&#10024;',
     name: 'PerfSage Reveal',
-    tagline: 'JMeter Analysis · Docker · Open Source',
+    tagline: 'Load-test analysis · Docker · Open Source',
     description:
-      'Upload JMeter, k6, Locust or Gatling results, up to 20 GB — get a verdict, 29 expert charts, SLO checks, a CI gate, and shareable HTML/PDF reports. One Docker command, no toolchain.',
+      'Upload JMeter, k6, Locust or Gatling results and get a verdict, charts, SLO checks and a CI gate. Latest release: 2.0.0.',
     cta: { label: 'View on GitHub', href: 'https://github.com/perfsage/reveal', external: true },
     learnMore: '/reveal/',
     badge: 'Free',
@@ -35,19 +46,12 @@ const tools = [
     name: 'PerfSage SLO Reporter',
     tagline: 'JMeter Plugin · Open Source',
     description:
-      'Turn raw JTL results into SLO-aware HTML performance reports with AI anomaly detection. Drop into any JMeter test plan. Zero configuration.',
-    cta: { label: 'View on GitHub', href: 'https://github.com/perfsage', external: true },
-    learnMore: '/slo-plugin/',
-    badge: 'Free',
-    badgeVariant: 'teal',
-  },
-  {
-    icon: '&#129302;',
-    name: 'AI Test Insights',
-    tagline: 'Python API · Open Source',
-    description:
-      'Script SLO-aware analysis pipelines with the PerfSage Python API. From raw data to actionable anomaly signals in seconds — designed for CI/CD.',
-    cta: { label: 'View on GitHub', href: 'https://github.com/perfsage', external: true },
+      'Backend Listener that checks latency, success rate and throughput against listener parameters and writes JSON and HTML reports. Latest release: 0.1.0.',
+    cta: {
+      label: 'View on GitHub',
+      href: 'https://github.com/perfsage/perfsage-slo-reporter',
+      external: true,
+    },
     learnMore: '/slo-plugin/',
     badge: 'Free',
     badgeVariant: 'teal',
@@ -57,12 +61,15 @@ const tools = [
     name: 'PerfSage SignalPilot',
     tagline: 'Kubernetes RCA · Open Source',
     description:
-      'Post-deploy RCA copilot — correlates K8s events, metrics, logs, Prometheus, and git into ranked findings with copy-paste kubectl fixes. Under 5 minutes.',
+      'Post-deploy RCA: correlates K8s events, metrics, logs, Prometheus and git into ranked findings with kubectl fixes. Latest release: 1.1.0 on GitHub.',
     cta: { label: 'View on GitHub', href: 'https://github.com/perfsage/signalpilot', external: true },
     learnMore: '/signalpilot/',
     badge: 'New',
     badgeVariant: 'primary',
   },
+];
+
+const consulting: Tool[] = [
   {
     icon: '&#128030;',
     name: 'Chaos Engineering Toolkit',
@@ -79,12 +86,15 @@ const tools = [
     name: '1:1 Mentorship',
     tagline: 'Performance Engineering & SRE',
     description:
-      'Work directly with a 9+ year veteran on your hardest performance problems, career growth, and interview prep. Sessions available on Topmate.',
+      'Work directly with a 9+ year veteran on performance problems, career growth, and interview prep. Sessions available on Topmate.',
     cta: { label: 'Book on Topmate', href: 'https://topmate.io/abajpai/659595', external: true },
     learnMore: '/mentorship/',
     badge: 'Paid',
     badgeVariant: 'primary',
   },
+];
+
+const resources: Tool[] = [
   {
     icon: '&#128221;',
     name: 'Engineering Blog',
@@ -98,39 +108,29 @@ const tools = [
   },
 ];
 
-const pageSchema = [
-  ...tools
-    .filter((t) => t.badgeVariant !== 'muted')
-    .map((t) => ({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: t.name,
-      description: t.description,
-      url: t.learnMore?.startsWith('http')
-        ? t.learnMore
-        : t.learnMore
-          ? `https://perfsage.com${t.learnMore}`
-          : t.cta.href.startsWith('http')
-            ? t.cta.href
-            : `https://perfsage.com${t.cta.href}`,
-      applicationCategory: 'DeveloperApplication',
-      author: {
-        '@type': 'Person',
-        name: 'Aashish Bajpai',
-        url: 'https://perfsage.com/about/',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: t.badgeVariant === 'teal' ? '0' : undefined,
-        priceCurrency: 'USD',
-      },
-    })),
-];
+const pageSchema = products.map((t) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: t.name,
+  description: t.description,
+  url: t.learnMore ? `https://perfsage.com${t.learnMore}` : t.cta.href,
+  applicationCategory: 'DeveloperApplication',
+  author: {
+    '@type': 'Person',
+    name: 'Aashish Bajpai',
+    url: 'https://perfsage.com/about/',
+  },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+}));
 ---
 
 <BaseLayout
   title="Free Performance Engineering Tools — PerfSage"
-  description="Open-source performance tools: PerfSage JMeter MCP for LLM agents, Reveal load-test analysis, SignalPilot Kubernetes RCA, SLO Reporter, chaos consulting, and mentorship."
+  description="Open-source performance tools: JMeter MCP, Reveal, SignalPilot and SLO Reporter. Consulting and mentorship are listed separately."
   schema={pageSchema}
 >
   <SiteNav />
@@ -146,17 +146,17 @@ const pageSchema = [
           Free Performance <span class="gradient-text">Engineering Tools</span>
         </h1>
         <p class="hero-subtitle" data-reveal>
-          Open-source plugins, Kubernetes RCA, AI-powered analysis APIs, and consulting — everything you need to make
-          systems blazing fast from load test to production.
+          Open-source products for load tests, CI gates and Kubernetes RCA. Consulting and mentorship sit
+          below the product list.
         </p>
       </div>
     </header>
 
-    <!-- Tools Grid -->
-    <section class="section">
+    <section class="section" id="products">
       <div class="container">
+        <h2 class="section-title" data-reveal>Open-source products</h2>
         <div class="tools-grid">
-          {tools.map((tool) => (
+          {products.map((tool) => (
             <article class="tool-card" data-reveal>
               <div class="tool-card__header">
                 <div class="tool-icon" aria-hidden="true" set:html={tool.icon} />
@@ -168,35 +168,18 @@ const pageSchema = [
                 <p class="tool-desc">{tool.description}</p>
               </div>
               <div class="tool-card__foot">
-                {tool.cta.external ? (
-                  <a
-                    class="btn btn-primary"
-                    href={tool.cta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {tool.cta.label} &#10142;
-                  </a>
-                ) : (
-                  <a class="btn btn-primary" href={tool.cta.href}>
-                    {tool.cta.label} &#10142;
-                  </a>
-                )}
+                <a
+                  class="btn btn-primary"
+                  href={tool.cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.cta.label} &#10142;
+                </a>
                 {tool.learnMore && (
-                  tool.learnMore.startsWith('http') ? (
-                    <a
-                      class="btn btn-outline"
-                      href={tool.learnMore}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      thinkbits.org &#10142;
-                    </a>
-                  ) : (
-                    <a class="btn btn-outline" href={tool.learnMore}>
-                      Learn More
-                    </a>
-                  )
+                  <a class="btn btn-outline" href={tool.learnMore}>
+                    Learn More
+                  </a>
                 )}
               </div>
             </article>
@@ -205,7 +188,79 @@ const pageSchema = [
       </div>
     </section>
 
-    <!-- CTA -->
+    <section class="section" id="consulting">
+      <div class="container">
+        <h2 class="section-title" data-reveal>Consulting and mentorship</h2>
+        <p class="section-subtitle" data-reveal>Paid work with Aashish. These are not software products.</p>
+        <div class="tools-grid">
+          {consulting.map((tool) => (
+            <article class="tool-card" data-reveal>
+              <div class="tool-card__header">
+                <div class="tool-icon" aria-hidden="true" set:html={tool.icon} />
+                <span class={`tool-badge tool-badge--${tool.badgeVariant}`}>{tool.badge}</span>
+              </div>
+              <div class="tool-card__body">
+                <p class="tool-tagline">{tool.tagline}</p>
+                <h2 class="tool-name">{tool.name}</h2>
+                <p class="tool-desc">{tool.description}</p>
+              </div>
+              <div class="tool-card__foot">
+                <a
+                  class="btn btn-primary"
+                  href={tool.cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.cta.label} &#10142;
+                </a>
+                {tool.learnMore && (
+                  <a class="btn btn-outline" href={tool.learnMore}>
+                    Learn More
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="container">
+        <h2 class="section-title" data-reveal>Resources</h2>
+        <div class="tools-grid">
+          {resources.map((tool) => (
+            <article class="tool-card" data-reveal>
+              <div class="tool-card__header">
+                <div class="tool-icon" aria-hidden="true" set:html={tool.icon} />
+                <span class={`tool-badge tool-badge--${tool.badgeVariant}`}>{tool.badge}</span>
+              </div>
+              <div class="tool-card__body">
+                <p class="tool-tagline">{tool.tagline}</p>
+                <h2 class="tool-name">{tool.name}</h2>
+                <p class="tool-desc">{tool.description}</p>
+              </div>
+              <div class="tool-card__foot">
+                <a class="btn btn-primary" href={tool.cta.href}>
+                  {tool.cta.label} &#10142;
+                </a>
+                {tool.learnMore && (
+                  <a
+                    class="btn btn-outline"
+                    href={tool.learnMore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    thinkbits.org &#10142;
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section class="cta-section">
       <div class="container">
         <div class="cta-panel" data-reveal>

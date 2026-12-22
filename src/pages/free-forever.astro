@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout
+  title="Free forever — PerfSage open-source tools"
+  description="PerfSage Reveal, SignalPilot, JMeter MCP and SLO Reporter stay MIT-licensed and free in 2027. PerfSage Cloud is a waitlist, not a product you can buy yet."
+>
+  <SiteNav />
+
+  <main>
+    <header class="hero hero--service">
+      <div class="container hero-inner">
+        <div class="badge" data-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open source · MIT
+        </div>
+        <h1 data-reveal>
+          The open-source tools stay <span class="gradient-text">free forever</span>
+        </h1>
+        <p class="hero-subtitle" data-reveal>
+          In 2027 the PerfSage open-source tools remain MIT-licensed and free to run: Reveal, SignalPilot,
+          JMeter MCP and SLO Reporter. No paid tier is required to analyse a JTL, gate CI, or RCA a cluster.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-reveal>What the pledge covers</h2>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <h3>Reveal</h3>
+            </div>
+            <p>Load-test analysis for JMeter, k6, Locust and Gatling. Latest release: 2.0.0.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <h3>SignalPilot</h3>
+            </div>
+            <p>Kubernetes RCA. Latest release: 1.1.0 on GitHub. PyPI still has 1.0.0.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <h3>JMeter MCP</h3>
+            </div>
+            <p>MCP server for LLM-driven JMeter runs. Latest release: 0.4.0 on PyPI.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <h3>SLO Reporter</h3>
+            </div>
+            <p>JMeter Backend Listener for statistical SLO checks. Latest release: 0.1.0.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cloud-waitlist">
+      <div class="container">
+        <h2 class="section-title" data-reveal>PerfSage Cloud</h2>
+        <div class="card" data-reveal>
+          <h3 class="card-heading">Waitlist only — not open yet</h3>
+          <p class="section-subtitle" style="margin-top: 10px;">
+            PerfSage Cloud is not a product you can sign up for or buy. There is no hosted control plane
+            and no signup form. If you want a note when a waitlist opens, email
+            <a href="mailto:hello@perfsage.com?subject=PerfSage%20Cloud%20waitlist">hello@perfsage.com</a>.
+          </p>
+          <div class="cta-row" style="margin-top: 18px;">
+            <a
+              class="btn btn-outline"
+              href="mailto:hello@perfsage.com?subject=PerfSage%20Cloud%20waitlist"
+            >
+              Email the waitlist
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .hero--service {
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+</style>
