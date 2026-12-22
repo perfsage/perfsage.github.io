@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Does it work with existing JMeter scripts?',
-    a: 'Yes. Add a Backend Listener to an existing plan. The 0.1.0 release configures SLOs on the listener: percentileThreshold, latencyThresholdMs, successRateTargetPercent and targetRps.',
+    a: 'Yes. Add a Backend Listener to an existing plan. The 0.1.0 release reads latencyThresholdMs, successRateTargetPercent and targetRps. It logs percentileThreshold, and evaluates the latency budget at p99.',
   },
   {
     q: 'Does it call a language model?',

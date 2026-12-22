@@ -11,6 +11,8 @@ author: "Aashish Bajpai"
 <strong>Field Notes #5 · TL;DR</strong> — <a href="https://github.com/perfsage/signalpilot/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SignalPilot v1.0</a> is live. Install with <code>pip install perfsage-signalpilot</code>, apply read-only RBAC, run <code>signalpilot analyze</code> — get a ranked HTML report with cited evidence and copy-paste <code>kubectl</code> fixes in under five minutes. Not another dashboard. <span class="hl-orange">Analysis you can act on.</span> <a href="/signalpilot/">Landing page</a> · <a href="https://github.com/perfsage/signalpilot/blob/main/examples/sample-report.html" target="_blank" rel="noopener noreferrer">Sample report</a>.
 </div>
 
+<p><strong>Install note (2026-12-23):</strong> This walkthrough is SignalPilot 1.0. PyPI still installs 1.0.0. Current release 1.1.0, which adds <code>--window</code>, is the <a href="https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl">GitHub wheel</a>, not <code>pip install perfsage-signalpilot</code>.</p>
+
 ---
 
 ## The MTTR gap nobody talks about

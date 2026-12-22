@@ -11,6 +11,8 @@ author: "Aashish Bajpai"
 <strong>Field Notes #4 · TL;DR</strong> — You deploy. Errors spike. Three people open three tools. Two hours later someone says <em>"maybe it's memory?"</em> I kept living this loop. <a href="https://github.com/perfsage/signalpilot" target="_blank" rel="noopener noreferrer">PerfSage SignalPilot</a> is my answer: an open-source Kubernetes RCA copilot that correlates deploy diffs, events, metrics, logs, and git — then ranks findings with copy-paste <code>kubectl</code> fixes. Not another dashboard. <span class="hl-orange">Analysis you can act on.</span> <strong>Now live.</strong> <code>pip install perfsage-signalpilot</code>. For the launch walkthrough, read <a href="/blog/5-minute-post-deploy-postmortem-signalpilot/">Field Notes #5</a>.
 </div>
 
+<p><strong>Install note (2026-12-23):</strong> PyPI <code>perfsage-signalpilot</code> is still 1.0.0. Current release 1.1.0 is the <a href="https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl">GitHub wheel</a>. The RBAC file is not in the wheel: <a href="https://raw.githubusercontent.com/perfsage/signalpilot/v1.1.0/deploy/signalpilot-rbac.yaml">signalpilot-rbac.yaml</a>.</p>
+
 ---
 
 ## Friday, 4:47 PM
@@ -156,7 +158,8 @@ Test-time analysis and prod-time RCA share the same DNA: **reports data → expl
 
 ```bash
 pip install perfsage-signalpilot
-kubectl apply -f deploy/signalpilot-rbac.yaml
+curl -fsSL -o signalpilot-rbac.yaml https://raw.githubusercontent.com/perfsage/signalpilot/v1.1.0/deploy/signalpilot-rbac.yaml
+kubectl apply -f signalpilot-rbac.yaml
 signalpilot analyze my-namespace --deployment my-app --output report.html
 ```
 

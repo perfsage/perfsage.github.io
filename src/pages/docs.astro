@@ -86,8 +86,11 @@ brew install perfsage/tap/signalpilot`}</pre></div>
         </div>
         <div class="doc-card card" style="margin-top: 16px;">
           <h3>How do I find Kubernetes root cause after a load test?</h3>
-          <div class="code-block"><pre>{`kubectl apply -f deploy/signalpilot-rbac.yaml
+          <div class="code-block"><pre>{`curl -fsSL -o signalpilot-rbac.yaml \\
+  https://raw.githubusercontent.com/perfsage/signalpilot/v1.1.0/deploy/signalpilot-rbac.yaml
+kubectl apply -f signalpilot-rbac.yaml
 signalpilot analyze shop -d checkout --window 2026-12-22T14:00:00Z..2026-12-22T14:30:00Z`}</pre></div>
+          <p>The 1.1.0 wheel does not include the RBAC file. Download it from the v1.1.0 tag.</p>
           <p>Windows that ended more than five minutes ago need Prometheus.</p>
         </div>
       </div>

@@ -202,7 +202,7 @@ const homeSchema = [
         <span class="ticker-item">SignalPilot &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Kubernetes &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Chaos Engineering &nbsp;&middot;&nbsp;</span>
-        <span class="ticker-item">AI Analysis &nbsp;&middot;&nbsp;</span>
+        <span class="ticker-item">Load Testing &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Capacity Planning &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">SLO/SLI &nbsp;&middot;&nbsp;</span>
         <!-- Duplicate for seamless loop -->
@@ -212,7 +212,7 @@ const homeSchema = [
         <span class="ticker-item">SignalPilot &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Kubernetes &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Chaos Engineering &nbsp;&middot;&nbsp;</span>
-        <span class="ticker-item">AI Analysis &nbsp;&middot;&nbsp;</span>
+        <span class="ticker-item">Load Testing &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">Capacity Planning &nbsp;&middot;&nbsp;</span>
         <span class="ticker-item">SLO/SLI &nbsp;&middot;&nbsp;</span>
       </div>
@@ -320,7 +320,7 @@ const homeSchema = [
 
           <div class="code-block" data-reveal aria-label="Released install commands">
             <pre><code>docker pull aashu3201/reveal:latest
-reveal analyze results.jtl
+docker run -d --name perfsage-reveal -p 8000:8000 aashu3201/reveal:latest
 
 uvx perfsage-jmeter-mcp</code></pre>
           </div>

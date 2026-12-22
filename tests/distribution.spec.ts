@@ -80,7 +80,10 @@ test.describe('Docs getting started', () => {
     await expect(main.getByRole('heading', { name: /SLO Reporter/i }).first()).toBeVisible();
     const text = await main.innerText();
     expect(text).toContain('docker pull aashu3201/reveal:latest');
+    expect(text).toContain('docker run');
     expect(text).toContain('reveal analyze results.jtl');
+    expect(text).toContain('https://raw.githubusercontent.com/perfsage/signalpilot/v1.1.0/deploy/signalpilot-rbac.yaml');
+    expect(text).not.toContain('kubectl apply -f deploy/signalpilot-rbac.yaml');
     expect(text).toContain('uvx perfsage-jmeter-mcp');
     expect(text).toContain('perfsage_signalpilot-1.1.0-py3-none-any.whl');
     expect(text).toContain('com.perfsage.jmeter.SLOAnalysisListener');
@@ -124,6 +127,24 @@ test.describe('Discovery', () => {
     expect(body).not.toMatch(/AI Test Insights/);
     expect(body).not.toMatch(/bake-off|four-tool/i);
     expect(body).not.toContain('pip install perfsage-signalpilot');
+    expect(body).toContain('docker run');
+    expect(body).not.toMatch(/docker pull aashu3201\/reveal:latest\nreveal analyze/);
+  });
+
+  test('homepage install snippet runs Reveal in Docker, not a host binary', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const snippet = await page.locator('.code-block[aria-label="Released install commands"]').innerText();
+    expect(snippet).toContain('docker run');
+    expect(snippet).not.toMatch(/docker pull aashu3201\/reveal:latest\s+reveal analyze/);
+  });
+
+  test('changelog records the released SLO Reporter 0.1.0', async ({ page }) => {
+    await page.goto('/changelog/', { waitUntil: 'domcontentloaded' });
+    const text = await page.getByRole('main').innerText();
+    expect(text).not.toMatch(/Coming Soon/i);
+    expect(text).toMatch(/8 April 2026|2026-04-08/);
+    expect(text).toMatch(/Not published to Maven Central/i);
+    expect(text).not.toMatch(/publishing pipeline/i);
   });
 
   test('nav and footer link the JMeter MCP page', async ({ page }) => {

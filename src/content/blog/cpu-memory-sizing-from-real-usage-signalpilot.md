@@ -11,6 +11,8 @@ author: "Aashish Bajpai"
 <strong>Field Notes #8 · TL;DR</strong> — Most Kubernetes CPU/memory limits are folklore: copied from another Deployment, rounded up after an OOM, or left at the Helm chart default. Size from <em>real usage</em> instead — working-set vs limit, CFS throttle ratio, and saturation after a deploy — then act on ranked findings. <a href="https://github.com/perfsage/signalpilot" target="_blank" rel="noopener noreferrer">PerfSage SignalPilot</a> correlates those signals with the deploy diff so the recommendation is a number you can defend, not a gut feel. <a href="/signalpilot/">Landing page</a> · <code>pip install perfsage-signalpilot</code>.
 </div>
 
+<p><strong>Install note (2026-12-23):</strong> PyPI <code>perfsage-signalpilot</code> is still 1.0.0. Current release 1.1.0 is the <a href="https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl">GitHub wheel</a>.</p>
+
 ---
 
 ## The sizing lie we keep telling ourselves

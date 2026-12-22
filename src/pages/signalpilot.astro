@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: 'What cluster permissions does it need?',
-    a: 'Read-only RBAC via deploy/signalpilot-rbac.yaml. It uses the Kubernetes API, metrics-server, and optional Prometheus auto-detection. No agents in your app pods.',
+    a: 'Read-only RBAC. Download deploy/signalpilot-rbac.yaml from the v1.1.0 tag; the wheel does not include it. It uses the Kubernetes API, metrics-server, and optional Prometheus auto-detection. No agents in your app pods.',
   },
   {
     q: 'Can I use it in CI/CD?',
@@ -236,7 +236,8 @@ const pageSchema = [
           <div class="code-block" data-reveal aria-label="SignalPilot quick start">
             <pre><code><span class="tok-name">pip</span> <span class="tok-fn">install</span> <span class="tok-str">https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl</span>
 
-<span class="tok-name">kubectl</span> <span class="tok-fn">apply</span> <span class="tok-str">-f</span> <span class="tok-str">deploy/signalpilot-rbac.yaml</span>
+<span class="tok-name">curl</span> <span class="tok-fn">-fsSL</span> <span class="tok-str">-o</span> <span class="tok-str">signalpilot-rbac.yaml</span> <span class="tok-str">https://raw.githubusercontent.com/perfsage/signalpilot/v1.1.0/deploy/signalpilot-rbac.yaml</span>
+<span class="tok-name">kubectl</span> <span class="tok-fn">apply</span> <span class="tok-str">-f</span> <span class="tok-str">signalpilot-rbac.yaml</span>
 
 <span class="tok-name">signalpilot</span> <span class="tok-fn">analyze</span> <span class="tok-str">my-namespace</span> <span class="tok-op">--</span><span class="tok-name">deployment</span> <span class="tok-str">my-app</span> <span class="tok-op">--</span><span class="tok-name">output</span> <span class="tok-str">report.html</span>
 
@@ -252,7 +253,7 @@ const pageSchema = [
         <h2 class="section-title" data-reveal>PerfSage product ladder</h2>
         <div class="cta-row" data-reveal>
           <a class="btn btn-outline" href="/reveal/">PerfSage Reveal — JTL analysis</a>
-          <a class="btn btn-outline" href="/slo-plugin/">SLO Reporter — CI gates</a>
+          <a class="btn btn-outline" href="/slo-plugin/">SLO Reporter — JMeter reports</a>
           <a class="btn btn-outline" href="/blog/">Field Notes blog</a>
         </div>
       </div>
@@ -278,8 +279,8 @@ const pageSchema = [
           <h2>{LAUNCHING_SOON ? 'SignalPilot launches this week' : 'Ready to RCA your next deploy?'}</h2>
           <p>
             {LAUNCHING_SOON
-              ? 'Star the repo for release notifications. Pair with Reveal for load tests and SLO Reporter for CI gates.'
-              : `${RELEASE_INSTALL} · Pair with Reveal for load tests and SLO Reporter for CI gates.`}
+              ? 'Star the repo for release notifications. Pair with Reveal for load tests and SLO Reporter for JMeter reports.'
+              : `${RELEASE_INSTALL} · Pair with Reveal for load tests and SLO Reporter for JMeter reports.`}
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">

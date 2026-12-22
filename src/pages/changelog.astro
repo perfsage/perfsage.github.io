@@ -14,16 +14,15 @@ import SiteNav from '../components/SiteNav.astro';
         <div class="version">
           v0.1.0 <span class="badge-inline badge-new">Initial Release</span>
         </div>
-        <div class="date">Coming Soon</div>
+        <div class="date">8 April 2026</div>
         <ul class="changes">
-          <li>Core plugin architecture with Maven Central publishing pipeline</li>
-          <li>SLO threshold configuration via properties file</li>
-          <li>JMeter test result parsing and analysis engine</li>
-          <li>CI/CD workflow with build, code quality, and security scanning</li>
-          <li>GitHub Actions for automated releases and artifact publishing</li>
-          <li>Comprehensive documentation: README, architecture, setup guides</li>
-          <li>Sample JMeter test plans and SLO configurations</li>
-          <li>MIT License for open-source community adoption</li>
+          <li>JMeter Backend Listener <code>com.perfsage.jmeter.SLOAnalysisListener</code></li>
+          <li>Latency, success-rate and throughput checks against the listener parameters</li>
+          <li>The latency budget is evaluated at p99. <code>percentileThreshold</code> is logged; 0.1.0 does not switch the evaluated percentile</li>
+          <li>Writes <code>slo-report.json</code> and, by default, HTML and Markdown reports</li>
+          <li>Does not exit JMeter with a non-zero status when an SLO is breached</li>
+          <li>Released JAR: <a href="https://github.com/perfsage/perfsage-slo-reporter/releases/tag/v0.1.0">GitHub release v0.1.0</a>. Not published to Maven Central</li>
+          <li>MIT License</li>
         </ul>
       </article>
     </main>
