@@ -163,6 +163,25 @@ test.describe('Smoke', () => {
     await expect(page).toHaveTitle(/Documentation/i);
   });
 
+  test('jmeter-mcp landing — loads with install command', async ({ page }) => {
+    await page.goto('/jmeter-mcp/', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveTitle(/JMeter MCP/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/JMeter MCP/i);
+    await expect(page.getByRole('main').getByText('uvx perfsage-jmeter-mcp').first()).toBeVisible();
+  });
+
+  test('home — does not list the non-existent AI Test Insights product', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: /AI-Powered Test Insights/i })).toHaveCount(0);
+    await expect(page.locator('header.hero a[href="/jmeter-mcp/"]')).toBeVisible();
+  });
+
+  test('free-forever — pledge page loads', async ({ page }) => {
+    await page.goto('/free-forever/', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveTitle(/Free forever/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/free forever/i);
+  });
+
   test('blog post — related Field Notes section when tags overlap', async ({ page }) => {
     await page.goto('/blog/introducing-perfsage-reveal-jmeter-analysis/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Related Field Notes' })).toBeVisible();
@@ -173,7 +192,7 @@ test.describe('Smoke', () => {
     await page.goto('/blog/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('link', { name: /JMeter MCP — LLM agents/i })).toHaveAttribute(
       'href',
-      '/blog/introducing-perfsage-jmeter-mcp/',
+      '/jmeter-mcp/',
     );
     await expect(page.getByRole('link', { name: /Reveal — load-test analysis/i })).toHaveAttribute('href', '/reveal/');
     await expect(page.getByRole('link', { name: /SignalPilot — K8s RCA/i })).toHaveAttribute(
@@ -202,6 +221,7 @@ test.describe('Smoke', () => {
     const body = await page.locator('body').innerText();
     expect(body).toContain('perfsage.com');
     expect(body).toContain('SignalPilot');
+    expect(body).toMatch(/how do k6 and jmeter results compare/i);
   });
 
   test('home — Google Search Console verification meta tag', async ({ page }) => {

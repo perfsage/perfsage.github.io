@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const GITHUB_URL = 'https://github.com/perfsage/perfsage-jmeter-mcp';
+const PYPI_URL = 'https://pypi.org/project/perfsage-jmeter-mcp/';
+const LAUNCH_POST = '/blog/introducing-perfsage-jmeter-mcp/';
+
+const tools = [
+  { name: 'diagnose_environment', does: 'Read-only readiness report for Java, JMeter, plugins and Docker' },
+  { name: 'ensure_environment', does: 'Diagnose and heal Java, JMeter 5.6.3 and plugins under ~/.perfsage' },
+  { name: 'import_traffic', does: 'HAR, OpenAPI or Postman → application flow' },
+  { name: 'correlate_flow', does: 'Turn tokens, cookies and IDs into JMeter variables and extractors' },
+  { name: 'generate_jmx', does: 'Correlated flow → JMeter 5.6.3 plan' },
+  { name: 'generate_locust', does: 'Same flow and workload → Locust file; secrets stay in env vars' },
+  { name: 'edit_jmx', does: 'Structured edits on an existing plan (new file by default)' },
+  { name: 'run_test', does: 'Run with guardrails' },
+  { name: 'discover_workload', does: 'Find the throughput knee when the workload is unknown' },
+  { name: 'analyze_results', does: 'JTL → metrics, bottlenecks, p95/p99' },
+  { name: 'evaluate_slo', does: 'Gate results against slo.properties' },
+  { name: 'correlate_with_signalpilot', does: 'Merge Kubernetes RCA for the test window (SignalPilot ≥ 1.1)' },
+  { name: 'compile_report', does: 'Markdown, HTML and JSON report, verdict first' },
+];
+
+const faqs = [
+  {
+    q: 'What is PerfSage JMeter MCP?',
+    a: 'An MCP server that lets Cursor, Claude Desktop or another MCP client drive Apache JMeter: heal the runtime, import traffic, correlate scripts, run a guarded test, and return a PASS/WARN/FAIL led by p95 and p99. Current published version is 0.4.0 on PyPI, with 13 tools.',
+  },
+  {
+    q: 'How do I install it?',
+    a: 'Python 3.10+ and uv. Run uvx perfsage-jmeter-mcp. Point the MCP client at command uvx with args ["perfsage-jmeter-mcp"].',
+  },
+  {
+    q: 'Does it replace JMeter?',
+    a: 'No. It provisions Apache JMeter 5.6.3 (or falls back to Docker) and generates plans the agent can run. You still own the target system and the SLO numbers.',
+  },
+  {
+    q: 'Is it free?',
+    a: 'Yes. MIT licence. Source: github.com/perfsage/perfsage-jmeter-mcp.',
+  },
+];
+
+const pageSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PerfSage JMeter MCP',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    softwareVersion: '0.4.0',
+    description:
+      'MCP server for LLM agents: heal JMeter, import HAR/OpenAPI/Postman, correlate scripts, discover capacity, and report a p95/p99 verdict. 13 tools. Install with uvx perfsage-jmeter-mcp.',
+    url: 'https://perfsage.com/jmeter-mcp/',
+    downloadUrl: PYPI_URL,
+    author: {
+      '@type': 'Person',
+      name: 'Aashish Bajpai',
+      url: 'https://perfsage.com/about/',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://perfsage.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://perfsage.com/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'JMeter MCP', item: 'https://perfsage.com/jmeter-mcp/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="JMeter MCP for LLM Agents — PerfSage"
+  description="PerfSage JMeter MCP 0.4.0: 13 tools so Cursor or Claude can heal JMeter, correlate scripts and return a p95/p99 verdict. Install with uvx perfsage-jmeter-mcp. MIT."
+  schema={pageSchema}
+>
+  <SiteNav />
+
+  <main>
+    <header class="hero hero--service">
+      <div class="container hero-inner">
+        <div class="badge" data-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open Source · MCP · v0.4.0
+        </div>
+        <h1 data-reveal>
+          JMeter MCP — <span class="gradient-text">Let the Agent Run the Test</span>
+        </h1>
+        <p class="hero-subtitle" data-reveal>
+          Point Cursor or Claude at this server and ask for a load test. It heals Java and Apache JMeter 5.6.3,
+          imports HAR, OpenAPI or Postman traffic, correlates tokens, and returns a PASS / WARN / FAIL led by
+          p95 and p99. Version 0.4.0 ships 13 tools.
+        </p>
+        <div class="cta-row" data-reveal>
+          <a class="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            View on GitHub &#10142;
+          </a>
+          <a class="btn btn-outline" href={PYPI_URL} target="_blank" rel="noopener noreferrer">PyPI 0.4.0</a>
+          <a class="btn btn-outline" href={LAUNCH_POST}>Field Notes #9</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="install">
+      <div class="container">
+        <h2 class="section-title" data-reveal>Install</h2>
+        <p class="section-subtitle" data-reveal>
+          Requires Python 3.10+. uv is the documented path; macOS <code>/usr/bin/python3</code> is often 3.9.
+        </p>
+        <div class="code-block" data-reveal aria-label="JMeter MCP install">
+          <pre><code>uvx perfsage-jmeter-mcp --version
+uvx perfsage-jmeter-mcp</code></pre>
+        </div>
+        <p class="section-subtitle" style="margin-top: 16px;" data-reveal>
+          MCP client config:
+        </p>
+        <div class="code-block" data-reveal aria-label="MCP client config">
+          <pre><code>{`{
+  "mcpServers": {
+    "perfsage-jmeter": {
+      "command": "uvx",
+      "args": ["perfsage-jmeter-mcp"]
+    }
+  }
+}`}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-reveal>13 tools</h2>
+        <div class="card data-table-wrap" data-reveal>
+          <table class="data-table">
+            <thead>
+              <tr><th>Tool</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              {tools.map((row) => (
+                <tr>
+                  <td><code>{row.name}</code></td>
+                  <td>{row.does}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-reveal>Frequently Asked Questions</h2>
+        <div class="faq-list" data-reveal>
+          {faqs.map(({ q, a }) => (
+            <details class="faq-item">
+              <summary class="faq-question">{q}</summary>
+              <p class="faq-answer">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="section-subtitle" style="margin-top: 24px;" data-reveal>
+          Apache JMeter is a trademark of the Apache Software Foundation. This project is an independent
+          tool and is not affiliated with or endorsed by the ASF.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <h2>Analyse the JTL. Then check the cluster.</h2>
+          <p>Reveal reads the results file. SignalPilot explains Kubernetes for the same window.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              GitHub &#10142;
+            </a>
+            <a class="btn btn-outline" href="/reveal/">Reveal</a>
+            <a class="btn btn-outline" href="/docs/">Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .hero--service {
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .data-table-wrap {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--stroke);
+  }
+
+  .data-table th {
+    font-weight: 600;
+    color: var(--muted-2);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .data-table td {
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: 18px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 0.97rem;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 1.3rem;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  details[open] .faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding: 0 20px 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+</style>

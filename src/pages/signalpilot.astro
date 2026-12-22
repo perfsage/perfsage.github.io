@@ -4,7 +4,8 @@ import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const GITHUB_URL = 'https://github.com/perfsage/signalpilot';
-const PYPI_INSTALL = 'pip install perfsage-signalpilot';
+const RELEASE_INSTALL =
+  'pip install https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl';
 const LAUNCHING_SOON = false;
 
 const signalSources = [
@@ -233,7 +234,7 @@ const pageSchema = [
             </p>
           </div>
           <div class="code-block" data-reveal aria-label="SignalPilot quick start">
-            <pre><code><span class="tok-name">pip</span> <span class="tok-fn">install</span> <span class="tok-str">perfsage-signalpilot</span>
+            <pre><code><span class="tok-name">pip</span> <span class="tok-fn">install</span> <span class="tok-str">https://github.com/perfsage/signalpilot/releases/download/v1.1.0/perfsage_signalpilot-1.1.0-py3-none-any.whl</span>
 
 <span class="tok-name">kubectl</span> <span class="tok-fn">apply</span> <span class="tok-str">-f</span> <span class="tok-str">deploy/signalpilot-rbac.yaml</span>
 
@@ -278,7 +279,7 @@ const pageSchema = [
           <p>
             {LAUNCHING_SOON
               ? 'Star the repo for release notifications. Pair with Reveal for load tests and SLO Reporter for CI gates.'
-              : `${PYPI_INSTALL} · Pair with Reveal for load tests and SLO Reporter for CI gates.`}
+              : `${RELEASE_INSTALL} · Pair with Reveal for load tests and SLO Reporter for CI gates.`}
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
